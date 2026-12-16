@@ -6,6 +6,7 @@ import { CountdownGate } from './components/CountdownGate';
 import { FinaleSection } from './components/FinaleSection';
 import { GiftBoxesSection } from './components/GiftBoxesSection';
 import { LetterSection } from './components/LetterSection';
+import { LittleWorldSection } from './components/LittleWorldSection';
 import { SongSection } from './components/SongSection';
 import { WelcomeSection } from './components/WelcomeSection';
 import { WishesSection } from './components/WishesSection';
@@ -87,6 +88,7 @@ export default function App() {
             <main>
               <WelcomeSection onStart={handleStartJourney} />
               <BirthdayCakeSection />
+              <LittleWorldSection />
               <SongSection />
               <GiftBoxesSection />
               <WishesSection />
