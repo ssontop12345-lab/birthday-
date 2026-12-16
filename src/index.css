@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --bg-pearl: #fdf6f8;
+    --bg-blush: #faf0f4;
+    --bg-mauve-soft: #f3e5ec;
+    --bg-letter: #f7ebef;
+    --surface-card: #fffbfd;
+    --text-primary: #2f1c24;
+    --text-secondary: #6b4b58;
+    --text-muted: #8e6c79;
+    --accent-rose: #b85472;
+    --accent-rose-deep: #963c58;
+    --accent-champagne: #b9916a;
+    --border-rose: rgba(184, 84, 114, 0.16);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-pearl);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-pearl);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes flame-flicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-1deg);
+    opacity: 0.96;
+  }
+  33% {
+    transform: scaleY(1.07) scaleX(0.94) rotate(1.5deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.95) scaleX(1.04) rotate(-1.5deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(4px, -38px, 0) scale(1.6);
+    opacity: 0;
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 5.5s ease-in-out infinite;
+}
+
+.animate-flame {
+  transform-origin: center bottom;
+  animation: flame-flicker 1.6s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smoke-rise 2.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gentle-float,
+  .animate-flame,
+  .animate-smoke {
+    animation: none !important;
+  }
+}
